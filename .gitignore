@@ -1,0 +1,48 @@
+# 游戏本体与产物（绝对不要提交）
+CG/
+*.xp3
+*.paz
+*.pack
+*.g00
+*.int
+*.psb
+*.pimg
+*.tlg
+*.png
+*.jpg
+*.jpeg
+*.bmp
+
+# 从游戏里提取出的密钥 / 控制块 / 参数（使用者需从自己合法持有的副本本地生成）
+registry/secrets.local.json
+registry/secrets/
+**/cx_cb/
+**/*.bin
+!tools/**/*.bin.example
+
+# 第三方二进制与下载缓存（体积大、授权不明，自行下载）
+third_party/
+*.exe
+*.dll
+*.zip
+!tools/csharp/build.ps1
+
+# 运行缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.cargo/
+.rustup/
+tmp/
+temp/
+*_out/
+*_raw/
+*_work/
+*.log
+
+# 调试 / 一次性文件
+_tmp_*
+dbg_*
+*_test*.png
+probe_out.png

@@ -1,0 +1,178 @@
+{
+  "_readme": "游戏档案表。只记录引擎/格式/scheme 参数名/工具/已知坑，不含任何密钥、控制块或具体参数值——那些必须由使用者从自己合法持有的副本本地生成。PNG 数量为本次实践产出，供参考。",
+  "schema_version": 1,
+  "games": [
+    {
+      "name": "9-nine-",
+      "folder": "D:\\Galgame\\CG\\9-nine-",
+      "engine": "Krkrz + M2 (MDF脚本层)",
+      "archive": "XP3 (Cx 加密变体)",
+      "schemes": ["Cx", "neko"],
+      "tool": "nine_cx.py / nine_decrypt_impl.py / nine_assemble.py",
+      "gotchas": [
+        "索引明文zlib，条目名=md5(UTF-16LE全路径)，adlr=adler32(明文)",
+        "内容Cx加密，参数在从游戏本地提取的profile(xp3filter.tjs/GARbro Formats.dat)；雪色/新章缺公开CB，Hxv4假设已证伪",
+        "neko块=文件名表(uint32 adler + uint16 len + UTF-16LE路径)",
+        "CB极性 MOV_EAX_INDIRECT=~CB 需两种都试；8/277张坏图是tail段密钥错需修tail段"
+      ],
+      "png_count": 822
+    },
+    {
+      "name": "猫娘乐园 (Nekopara) Vol.0-3",
+      "folder": "D:\\Galgame\\CG\\nekopara",
+      "engine": "Vol.0/1/2 = Krkr/Kirikiri XP3 (neko); Vol.3 = CatSystem2 (KIF)",
+      "archive": "Vol.0-2: data.xp3; Vol.3: image_ev/bg/fg/sys.int",
+      "schemes": ["neko", "HG3", "kif"],
+      "tool": "vol012_unpack.py / vol02_classify.py / vol3_extract.py",
+      "gotchas": [
+        "Vol.0/2 用 neko 算法，Vol.1 变体(xorFirstByte=false)；参数名 masterKey/secondaryKey/xorFirstByte，值从本地副本派生(github.com/DarlingGoose/krkrxp3)",
+        "文件名在neko块(uint32 adler + uint16 len + UTF-16LE路径)，hash=md5(utf16le(lower(path)))前4字节",
+        "Vol.3 是 CatSystem2 KIF：Blowfish 密钥取自游戏 exe 的 PE 资源(V_CODE2/KEY_CODE)，HG-3 RLE+delta 解码"
+      ],
+      "png_count": 2525
+    },
+    {
+      "name": "Rewrite / Rewrite Harvest festa!",
+      "folder": "D:\\Galgame\\CG\\Rewrite",
+      "engine": "Key Rewrite",
+      "archive": "g00",
+      "schemes": [],
+      "tool": "g00_decode.py / g00_verify.py",
+      "gotchas": ["Rewrite 与 HF 各跑一次"],
+      "png_count": 9243
+    },
+    {
+      "name": "Riddle Joker",
+      "folder": "D:\\Galgame\\CG\\Riddle Joker",
+      "engine": "Yuzu-Soft (柚子社)",
+      "archive": "XP3 (RiddleCxCrypt)",
+      "schemes": ["RiddleCxCrypt"],
+      "tool": "batch_xp3.exe / extract_pimg.exe / tlg2png.exe",
+      "gotchas": [
+        "GARbro CLI按exe名匹配失败(中文目录名)，用batch_xp3.cs强制scheme",
+        "fgimage是TLG5/6，需tlg2png转PNG",
+        "evimage.xp3里96个.pimg嵌套纹理需extract_pimg抽取"
+      ],
+      "png_count": 6195
+    },
+    {
+      "name": "千恋万花 (Senren＊Banka)",
+      "folder": "D:\\Galgame\\CG\\千恋万花",
+      "engine": "Yuzu-Soft",
+      "archive": "XP3 (SenrenCxCrypt)",
+      "schemes": ["SenrenCxCrypt"],
+      "tool": "batch_xp3.exe / extract_pimg.exe / tlg2png.exe",
+      "gotchas": [
+        "evimage1080.xp3 112条目只识别1 image，111个.pimg是嵌套PSB纹理",
+        "fgimage TLG需转换"
+      ],
+      "png_count": 5273
+    },
+    {
+      "name": "星光咖啡馆与死神之蝶 (Café Stella to Shinigami no Chou)",
+      "folder": "D:\\Galgame\\CG\\星光咖啡馆与死神之蝶",
+      "engine": "Yuzu-Soft",
+      "archive": "XP3 (RiddleCxCrypt)",
+      "schemes": ["RiddleCxCrypt"],
+      "tool": "batch_xp3.exe / extract_pimg.exe / tlg2png.exe",
+      "gotchas": ["108个.pimg嵌套纹理；fgimage TLG需转换；中文目录名CLI匹配失败"],
+      "png_count": 5918
+    },
+    {
+      "name": "Trinoline",
+      "folder": "D:\\Galgame\\CG\\Trinoline",
+      "engine": "Minori",
+      "archive": "PAZ (Blowfish)",
+      "schemes": ["Minori PAZ"],
+      "tool": "paz_extract.cs",
+      "gotchas": ["bg.paz/st.paz 按 signature 强制 scheme(Blowfish+RC4，密钥来自GARbro Formats.dat)；cnbg.paz 是FUYINPAK(连续PNG按签名切分)；sys.paz是164x92 UI贴图跳过"],
+      "png_count": 5294
+    },
+    {
+      "name": "少女与野兽",
+      "folder": "D:\\Galgame\\CG\\少女与野兽",
+      "engine": "Minori",
+      "archive": "PAZ (Blowfish)",
+      "schemes": ["Minori PAZ"],
+      "tool": "paz_extract.cs",
+      "gotchas": ["同Trinoline"],
+      "png_count": 4110
+    },
+    {
+      "name": "美少女万华镜 1-5 + 2.5",
+      "folder": "D:\\Galgame\\CG\\美少女万华镜",
+      "engine": "QLiE (ωstar)",
+      "archive": "pack (data0.pack/data1.pack)",
+      "schemes": ["QLiE"],
+      "tool": "qlie_extract.cs / qlie_dpng_convert.py",
+      "gotchas": ["FilePackVer3.x 密钥从同系列 exe 提取；DPNG(分块PNG)需二次合成；data1.pack>3GB长跑；跨作重复BG已去重"],
+      "png_count": 16616
+    },
+    {
+      "name": "苍之彼方的四重奏",
+      "folder": "D:\\Galgame\\CG\\苍之彼方的四重奏",
+      "engine": "Unity (Aokana-Extractor, hktkqj)",
+      "archive": "Aokana_Data\\*.dat (bg/evcg/sprites, 自定义加密)",
+      "schemes": [],
+      "tool": "aokana_extractor/extract_aokana.py",
+      "gotchas": [
+        "CG 按 vcglist.csv 分 A/B/C alpha 层需合成，优先 hi-res(2560x1440)+cn 语言层",
+        "BG 走 bglist.csv；BG_BLACK 不在 bglist 在 effects 目录；GitHub 直连被墙用 ghproxy 镜像；约1小时"
+      ],
+      "png_count": 3333
+    },
+    {
+      "name": "可塑性记忆",
+      "folder": "D:\\Galgame\\CG\\可塑性记忆",
+      "engine": "PSB / M2 (mdf\\0 脚本层)",
+      "archive": "加密 .psb.m (*_body.bin + *_info.psb.m)",
+      "schemes": [],
+      "tool": "FreeMote PsbDecompile.exe (-k 本地密钥)",
+      "gotchas": [
+        "info-psb 解编译需 PC 版密钥(见 github.com/UlyssesWu/FreeMote)，密钥不入库",
+        "解出的内嵌图片需用 Pillow 校验是否为 RGBA"
+      ],
+      "png_count": 100
+    },
+    {
+      "name": "少女领域 (Otome Domain)",
+      "folder": "D:\\Galgame\\CG\\少女领域",
+      "engine": "Krkr/Krkrz (ALcot)",
+      "archive": "XP3 (Cx \"Domain\" scheme, data.xp3 ~1GB)",
+      "schemes": ["Domain (Cx)"],
+      "tool": "otome_prep_all.py + otome_extract.cs",
+      "gotchas": [
+        "Domain scheme 需 Python prep 配合；解密是部分字节(头部/JPEG标记区)XOR，非整文件；Cx offset 逐块递增",
+        "已拍平到根目录；1421 文件 = 275 PNG + 1110 JPG (+36 .asd/.tlg/.amv)"
+      ],
+      "png_count": 275
+    },
+    {
+      "name": "少女 Minority",
+      "folder": "D:\\Galgame\\CG\\少女Minority",
+      "engine": "NEKOPACK V3 (ALcot)",
+      "archive": "image.dat (seeded-chunk 加密)",
+      "schemes": ["MNG"],
+      "tool": "mng_tool.py / nekopack_tool.py",
+      "gotchas": [
+        "155 条目 = 75 PNG + 80 MNG；MNG 内 1123 透明层按 hash 表映射",
+        "每组最大层即完整 CG(无需合成)；SHOUJOMINORITY_FileNameList.txt 还原文件名",
+        "此目录只有 2 张；完整 1198 张在 少女Minority_CG\\"
+      ],
+      "png_count": 2
+    },
+    {
+      "name": "白色相簿2",
+      "folder": "D:\\Galgame\\CG\\白色相簿2",
+      "engine": "KCAP",
+      "archive": "bak.pak (CG) / grp.pak (BG/壁纸)，Okumura LZSS",
+      "schemes": [],
+      "tool": "wa2_copy.py (从已解码副本只读复制)",
+      "gotchas": [
+        "无加密，Okumura LZSS；复用 D:\\Universal\\dsh-wa2-snowfall 已解码 PNG",
+        "4 个全透明 2760 字节占位帧保留"
+      ],
+      "png_count": 718
+    }
+  ]
+}
